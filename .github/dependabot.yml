@@ -9,6 +9,16 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      # The AWS SDK modules share many indirect dependencies, so separate
+      # PRs for them conflict as soon as one is merged. Bump them together.
+      # Major bumps stay out of the group and get their own PR for review.
+      aws-sdk:
+        patterns:
+          - "github.com/aws/*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: docker
     directory: /
